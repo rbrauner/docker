@@ -1,3 +1,15 @@
+# https://just.systems
+
+set shell := ["bash", "-c"]
+
+# [[ Vars ]]
+
+# [[ Tasks ]]
+# Show available recipes
+[private]
+default:
+    @{{just_executable()}} --justfile {{justfile()}} --list --unsorted
+
 # Generate traefik certificates for every *.localhost domain found in CERTS_SCAN_DIRS
 certs:
     python3 bin/certs

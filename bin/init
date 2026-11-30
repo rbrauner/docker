@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """Interactive setup for the local Docker development stack.
 
-Does what `just init` does, but in plain Python and with a question before
-each step. Safe to re-run: steps that are already satisfied are skipped.
-
 Usage:
     bin/init           ask before each step
     bin/init --yes     assume yes for every question
@@ -239,34 +236,41 @@ def build_steps(
 
     return [
         Step(
-            "create AGENTS.md from AGENTS.example.md",
+            "Create AGENTS.md from AGENTS.example.md",
             lambda: not (root / "AGENTS.md").exists(),
             lambda: copy_file(
                 root / "AGENTS.example.md", root / "AGENTS.md", assume_yes=assume_yes
             ),
         ),
         Step(
-            "install mkcert local CA",
+            "Create justfile from justfile.example",
+            lambda: not (root / "justfile").exists(),
+            lambda: copy_file(
+                root / "justfile.example", root / "justfile", assume_yes=assume_yes
+            ),
+        ),
+        Step(
+            "Install mkcert local CA",
             lambda: True,
             lambda: run(["mkcert", "-install"]),
         ),
         Step(
-            f"create Docker network {network}",
+            f"Create Docker network {network}",
             lambda: not network_exists(network),
             lambda: run(["docker", "network", "create", network]),
         ),
         Step(
-            "start other/shared-home",
+            "Start other/shared-home",
             lambda: True,
             compose_up("other/shared-home"),
         ),
         Step(
-            f"generate Traefik certificates for {len(domains)} domain(s)",
+            f"Generate Traefik certificates for {len(domains)} domain(s)",
             lambda: True,
             lambda: generate_certs(domains, certs / "local-cert.pem", certs / "local-key.pem"),
         ),
         Step(
-            "start network/traefik",
+            "Start network/traefik",
             lambda: True,
             compose_up("network/traefik"),
         ),
