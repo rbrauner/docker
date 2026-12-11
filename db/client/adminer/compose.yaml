@@ -8,7 +8,9 @@ services:
         # user: "${UID:-1000}:${GID:-1000}"
         environment:
             TZ: "${TZ:-Europe/Warsaw}"
-            ADMINER_PLUGINS: "${ADMINER_PLUGINS:-adminer.js backward-keys before-unload config dark-switcher donation dump-alter dump-bz2 dump-date dump-json dump-xml dump-zip edit-foreign edit-textarea enum-option file-upload foreign-system frames import-csv menu-links select-email select-expression select-foreign select-image slugify sql-log sql-url-length table-indexes-structure table-structure tables-filter timeout}"
+            ADMINER_DRIVERS: "${ADMINER_DRIVERS:-clickhouse elastic firebird igdb imap mongo redis simpledb}"
+            ADMINER_DESIGNS: "${ADMINER_DESIGNS:-}"
+            ADMINER_PLUGINS: "${ADMINER_PLUGINS:-adminer.js backward-keys before-unload config dark-switcher donation dump-alter dump-bz2 dump-date dump-json dump-xml dump-zip edit-foreign edit-textarea editor-views enum-option file-upload foreign-system frames import-csv menu-links row-numbers select-email select-expression select-foreign select-image slugify sql-log sql-url-length table-indexes-structure table-structure tables-filter timeout json-var-dumper}"
         # ports:
         #     - ${ADMINER_BIND_IP:-127.0.0.1}:${ADMINER_PORT:-8080}:8080
         hostname: "${DOMAIN:-adminer.localhost}"
@@ -18,6 +20,9 @@ services:
             - "host.docker.internal:host-gateway"
         volumes:
             - shared-home:/home/${APP_USER:-app}
+            - ./plugins-enabled/900-drivers.php:/var/www/html/plugins-enabled/900-drivers.php:ro
+            - ./plugins-enabled/901-designs.php:/var/www/html/plugins-enabled/901-designs.php:ro
+            - ./plugins/json-var-dumper.php:/var/www/html/plugins/json-var-dumper.php:ro
         labels:
             # caddy: "${DOMAIN:-adminer.localhost}"
             # caddy.reverse_proxy: "{{upstreams 8080}}"
