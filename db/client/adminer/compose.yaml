@@ -10,7 +10,7 @@ services:
             TZ: "${TZ:-Europe/Warsaw}"
             ADMINER_DRIVERS: "${ADMINER_DRIVERS:-clickhouse elastic firebird igdb imap mongo redis simpledb}"
             ADMINER_DESIGNS: "${ADMINER_DESIGNS:-}"
-            ADMINER_PLUGINS: "${ADMINER_PLUGINS:-adminer.js backward-keys before-unload config dark-switcher donation dump-alter dump-bz2 dump-date dump-json dump-xml dump-zip edit-foreign edit-textarea editor-views enum-option file-upload foreign-system frames import-csv menu-links row-numbers select-email select-expression select-foreign select-image slugify sql-log sql-url-length table-indexes-structure table-structure tables-filter timeout json-var-dumper}"
+            ADMINER_PLUGINS: "${ADMINER_PLUGINS:-adminer.js backward-keys before-unload config dark-switcher donation dump-alter dump-bz2 dump-date dump-json dump-xml dump-zip edit-foreign edit-textarea editor-views enum-option file-upload foreign-system frames import-csv menu-links select-email select-expression select-foreign select-image slugify sql-log sql-url-length table-indexes-structure table-structure tables-filter timeout json-var-dumper}"
         # ports:
         #     - ${ADMINER_BIND_IP:-127.0.0.1}:${ADMINER_PORT:-8080}:8080
         hostname: "${DOMAIN:-adminer.localhost}"
