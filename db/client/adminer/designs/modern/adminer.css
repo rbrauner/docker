@@ -1,0 +1,982 @@
+/*
+ * Modern - light and dark design for Adminer 6.
+ *
+ * Both color schemes come from light-dark(), which follows <meta name="color-scheme">, so the "dark-switcher"
+ * plugin works with this single file. The "designs" plugin looks for the text "prefers-color-scheme: dark"
+ * to recognize a design supporting both schemes - keep it in this comment.
+ */
+
+/* ---------- Tokens ---------- */
+
+html {
+    --bg: light-dark(#ffffff, #15171c);
+    --fg: light-dark(#1f2430, #dfe2e9);
+    --dim: light-dark(#f4f5f7, #20232a);
+    --lit: light-dark(#e8effd, #1f2d4a);
+
+    --selected: light-dark(#dfe3e9, #383e4a); /* checked rows */
+    --panel: light-dark(#f8f9fb, #1a1c22);
+    --field: light-dark(#ffffff, #1c1f26);
+    --line: light-dark(#cdd3dc, #414754);
+    --line-strong: light-dark(#a9b1be, #5d6575);
+    --muted: light-dark(#687080, #939baa);
+    --accent: light-dark(#2563eb, #7aa7ff);
+    --accent-solid: light-dark(#2563eb, #3468d8);
+    --accent-solid-hover: light-dark(#1d4fc4, #4277e8);
+    --danger: light-dark(#c62828, #ff8f8f);
+    --danger-bg: light-dark(#fdf0f0, #371f22);
+    --success: light-dark(#1b7a3d, #7bd69a);
+    --success-bg: light-dark(#eefaf2, #18301f);
+    --shadow: light-dark(rgb(20 30 50 / .14), rgb(0 0 0 / .5));
+
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+    --mono: ui-monospace, "JetBrains Mono", "SF Mono", "Cascadia Code", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    --radius: 6px;
+    --menu: 272px;
+
+    accent-color: var(--accent-solid);
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+/* ---------- Base ---------- */
+
+body {
+    font: 14px/1.45 var(--sans);
+}
+
+a, a:visited, button.link {
+    color: var(--accent);
+}
+
+a:link:hover, a:visited:hover, button.link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+h2 {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fg);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+h3 {
+    margin-top: 1.6em;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+code, pre, .sqlarea, .sql, pre.jush, code.jush-sql {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--dim);
+}
+
+pre code {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+p > code {
+    border: 1px solid var(--line);
+}
+
+td code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+}
+
+mark {
+    border-radius: 2px;
+    background: light-dark(#fff0a8, #665312);
+    color: inherit;
+}
+
+:target {
+    background: var(--lit);
+    color: inherit;
+}
+
+.time, .version, #jump-list li > small {
+    color: var(--muted);
+}
+
+.time {
+    font-size: 12px;
+}
+
+.error, .message {
+    padding: 10px 14px;
+    border: 1px solid;
+    border-radius: var(--radius);
+}
+
+.error {
+    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.message {
+    border-color: color-mix(in srgb, var(--success) 35%, transparent);
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.error b, .error pre code {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+td .error {
+    padding: 1px 4px;
+}
+
+/* ---------- Form controls ---------- */
+
+input:not([type="checkbox"], [type="radio"], [type="image"], [type="file"], [type="range"], [type="color"]), select, textarea, .sqlarea {
+    box-sizing: border-box;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background-color: var(--field);
+    color: var(--fg);
+    font: 13px/1.4 var(--sans);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="image"], [type="file"], [type="range"], [type="color"]), select {
+    min-height: 30px;
+    padding: 4px 8px;
+}
+
+select {
+    padding-inline: 6px 4px;
+}
+
+textarea, .sqlarea {
+    padding: 8px 10px;
+}
+
+textarea, .sqlarea, pre.sqlarea.jush {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Editors replacing a textarea, their padding is set inline */
+pre.jush[contenteditable] {
+    padding: 8px 10px !important;
+    border-color: var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--field);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.size {
+    width: 76px;
+}
+
+::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]):focus, select:focus, textarea:focus, .sqlarea:focus {
+    border-color: var(--accent);
+    outline: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    outline-offset: 0;
+}
+
+input.required, input.maxlength, textarea.maxlength {
+    border-color: var(--danger) !important;
+    box-shadow: none;
+}
+
+input[type="submit"], input[type="button"], input[type="reset"], ::file-selector-button {
+    padding: 4px 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+::file-selector-button {
+    min-height: 30px;
+    margin-inline-end: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--fg);
+    font: 13px/1.4 var(--sans);
+}
+
+input[type="submit"]:hover, input[type="button"]:hover, ::file-selector-button:hover {
+    background-color: var(--dim);
+}
+
+/* Main action: the button Enter would press, and the first button closing a form */
+input[type="submit"].default, #content form > p > input[type="submit"]:first-child {
+    border-color: var(--accent-solid);
+    background-color: var(--accent-solid);
+    box-shadow: none;
+    color: #fff;
+}
+
+input[type="submit"].default:hover, #content form > p > input[type="submit"]:first-child:hover {
+    border-color: var(--accent-solid-hover);
+    background-color: var(--accent-solid-hover);
+}
+
+#content input[type="submit"]:is([name="drop"], [name="delete"], [name="truncate"], [name="kill"]) {
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+    background-color: var(--field);
+    color: var(--danger);
+}
+
+#content input[type="submit"]:is([name="drop"], [name="delete"], [name="truncate"], [name="kill"]):hover {
+    background-color: var(--danger-bg);
+}
+
+#content input:disabled, #content select:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+fieldset {
+    margin: 10px 0 0;
+    margin-inline-end: 8px;
+    padding: 4px 10px 8px;
+    border-color: var(--line);
+    border-radius: var(--radius);
+}
+
+legend {
+    padding: 0 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- Icon buttons ---------- */
+
+.icon, .icon:hover {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background: none;
+    color: var(--muted);
+    filter: none;
+    cursor: pointer;
+}
+
+.icon:hover {
+    background: var(--lit);
+    color: var(--accent);
+}
+
+.icon-cross:hover {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.icon-move {
+    cursor: grab;
+}
+
+.icon::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    -webkit-mask: var(--glyph) center/contain no-repeat;
+    mask: var(--glyph) center/contain no-repeat;
+}
+
+.icon-plus {
+    --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v12M2 8h12' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.icon-cross {
+    --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.icon-move {
+    --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4h12M2 8h12M2 12h12' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- Tables ---------- */
+
+table {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+table, td, th, .column {
+    border-color: var(--line);
+}
+
+td, th {
+    padding: 5px 10px;
+}
+
+th {
+    background: none;
+    font-weight: 500;
+}
+
+thead td, thead th {
+    border-bottom-color: var(--line-strong);
+    background: var(--dim);
+    color: var(--fg);
+}
+
+thead th {
+    padding: 6px 10px;
+    font-weight: 600;
+    text-align: start;
+}
+
+thead th a, thead th a:visited {
+    color: inherit;
+}
+
+td.number, td.datetime {
+    font-variant-numeric: tabular-nums;
+}
+
+.odds tbody tr:nth-child(2n) {
+    background: none;
+}
+
+tbody tr:hover td, tbody tr:hover th {
+    background: var(--dim);
+}
+
+.js .checkable .checked td, .js .checkable .checked th,
+.js .checkable .checked:hover td, .js .checkable .checked:hover th {
+    background: var(--selected);
+    color: inherit;
+}
+
+.js .checkable .checked a {
+    color: var(--accent);
+}
+
+#content td.hover, #content tr:hover td.hover, .js #content .checkable .checked td.hover {
+    background: var(--bg);
+}
+
+td.hover a.edit {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+td.hover a.edit:hover {
+    color: var(--accent);
+}
+
+/* Query results */
+#table td:not(.hover), .sql-footer ~ table td, .scrollable td:not(.hover) {
+    font-family: var(--mono);
+    font-size: 12.5px;
+}
+
+#table td {
+    padding-block: 4px;
+}
+
+td > i, td > a > i {
+    color: var(--muted);
+    opacity: .8;
+}
+
+.column {
+    padding-block: 5px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--dim);
+    box-shadow: 4px 2px 8px -4px var(--shadow);
+}
+
+td input:not([type="checkbox"], [type="radio"]), td select {
+    max-width: 100%;
+}
+
+#edit-fields td, #edit-fields th {
+    padding: 4px 6px;
+}
+
+#edit-fields tbody tr:hover td, #edit-fields tbody tr:hover th {
+    background: var(--dim);
+}
+
+td .jvd-table {
+    width: auto;
+}
+
+/* Form layouts are not data */
+table.layout > * > tr > :is(td, th) {
+    padding: 5px 10px 5px 0;
+    border: 0;
+}
+
+table.layout > * > tr > th {
+    color: var(--muted);
+}
+
+table.layout tbody tr:hover :is(td, th) {
+    background: none;
+}
+
+/* Forms (editing a row, export, user, ...) have the same grid as the data, except for the login card */
+#content form > table.layout:not(:has([name="auth[driver]"])) {
+    border-collapse: collapse;
+}
+
+#content form > table.layout:not(:has([name="auth[driver]"])) > * > tr > :is(td, th) {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+}
+
+#content form > table.layout:not(:has([name="auth[driver]"])) > * > tr > th {
+    background: var(--dim);
+    color: var(--fg);
+}
+
+#content form > table.layout:not(:has([name="auth[driver]"])) > * > tr:focus-within > th {
+    background: var(--lit);
+    color: var(--accent);
+}
+
+.char {
+    color: light-dark(#1b7a3d, #86d39f);
+}
+
+.date {
+    color: light-dark(#8a3ea8, #d3a1ea);
+}
+
+.enum {
+    color: light-dark(#0b7480, #74cdd8);
+}
+
+.binary {
+    color: light-dark(#b5462f, #f0a08e);
+}
+
+.footer {
+    margin-inline-end: 0;
+    box-shadow: none;
+}
+
+.footer > div {
+    padding: 2px 0 10px;
+    border-top: 1px solid var(--line);
+}
+
+.footer fieldset {
+    margin-top: 8px;
+}
+
+/* ---------- Links row above the content ---------- */
+
+#content .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 10px 0 0;
+}
+
+#content .links a {
+    margin: 0;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 13px;
+}
+
+#content .links a:hover {
+    background: var(--dim);
+    text-decoration: none;
+}
+
+#content .links a.active {
+    border-color: transparent;
+    background: var(--lit);
+    font-weight: 600;
+}
+
+/* ---------- Top bar ---------- */
+
+#breadcrumb {
+    height: 48px;
+    padding: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 48px;
+}
+
+#jump {
+    margin-inline-end: 10px;
+}
+
+#jump input[type="search"] {
+    width: 190px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+}
+
+#jump.fixed {
+    margin: 0;
+    padding: 8px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: 0 4px 16px var(--shadow);
+    line-height: normal;
+}
+
+#jump-list {
+    padding: 4px;
+    border-color: var(--line-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px var(--shadow);
+    color: var(--fg);
+}
+
+#jump-list .current {
+    border-radius: 4px;
+}
+
+.logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    margin: 0;
+    padding-inline: 12px 20px;
+    background: var(--bg);
+    box-shadow: none;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#help {
+    padding: 6px 10px;
+    border-color: var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: 0 4px 16px var(--shadow);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+/* Light/dark switch (dark-switcher plugin) */
+#menu > big {
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+}
+
+#menu > big:hover {
+    color: var(--accent);
+}
+
+/* ---------- Menu ---------- */
+
+#menu {
+    background: var(--panel);
+}
+
+#menu h1 {
+    padding: 12px 16px;
+    border: 0;
+    background: none;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#h1, #h1:hover {
+    color: var(--fg);
+    font-style: normal;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#logo {
+    margin: 0 8px 0 0;
+    vertical-align: top;
+}
+
+.version {
+    font-size: 12px;
+}
+
+#version, .plugins .update {
+    color: var(--danger);
+}
+
+#menu p, #logins, #tables {
+    padding: 8px 16px;
+    border: 0;
+}
+
+#menu p.links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 6px 16px 12px;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+#menu p.links a {
+    margin: 0;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: var(--radius);
+    color: var(--fg);
+    font-size: 13px;
+    white-space: normal;
+}
+
+#menu p.links a:hover {
+    background: var(--lit);
+    color: var(--accent);
+    text-decoration: none;
+}
+
+#menu p.links a.active {
+    background: var(--lit);
+    color: var(--accent);
+}
+
+#dbs label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#dbs label + label {
+    margin-top: 6px;
+}
+
+#dbs select {
+    flex: 1;
+    min-width: 0;
+}
+
+#menu p:has(> #filter-field) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#filter-field {
+    flex: 1;
+    min-width: 0;
+}
+
+#lang {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#logins, #tables {
+    padding: 8px;
+}
+
+#logins a, #tables a, #tables span {
+    background: none;
+}
+
+#tables {
+    border-top: 1px solid var(--line-strong);
+    padding: 0;
+}
+
+#tables li {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--line);
+}
+
+#tables li.hidden {
+    display: none;
+}
+
+#tables li:hover {
+    background: var(--dim);
+}
+
+#tables li:has(> .active) {
+    background: var(--lit);
+}
+
+#tables li > :last-child {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 10px;
+    color: var(--fg);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+#tables li:has(> .active) > :last-child {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+#tables li > a:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+#tables strong {
+    color: var(--accent);
+}
+
+/* The first of two links is an icon: a grid for the data, a list for the structure ("menu-links-data" plugin) */
+#tables li > a:first-child:not(:only-child) {
+    --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.7 2.7h12.6v10.6H1.7zM1.7 6.3h12.6M6 6.3v7' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 38px;
+    border-inline-end: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0;
+}
+
+#tables li > a.table-structure:first-child {
+    --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3.5h1.5M6 3.5h8M2 8h1.5M6 8h8M2 12.5h1.5M6 12.5h8' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+#tables li > a:first-child:not(:only-child)::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    -webkit-mask: var(--glyph) center/contain no-repeat;
+    mask: var(--glyph) center/contain no-repeat;
+}
+
+#tables li > a.active:first-child:not(:only-child), #tables li > a:first-child:not(:only-child):hover {
+    color: var(--accent);
+}
+
+#tables li > a:first-child:not(:only-child):hover {
+    background: var(--lit);
+}
+
+/* ---------- Schema ---------- */
+
+#schema .table {
+    padding: 4px 8px;
+    border-color: var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+}
+
+#schema div.table a {
+    color: var(--accent);
+}
+
+/* ---------- SQL highlighting ---------- */
+
+.jush {
+    --text-color: var(--fg);
+    --bg-color: var(--field);
+    --border-color: var(--line-strong);
+    --php-color: light-dark(#33405c, #c9cfdd);
+    --string-color: light-dark(#1b7a3d, #86d39f);
+    --string-plain-color: light-dark(#1b7a3d, #86d39f);
+    --keyword-color: light-dark(#2451b8, #8fb4ff);
+    --identifier-color: light-dark(#a8451f, #f0ab8a);
+    --value-color: light-dark(#8a3ea8, #d3a1ea);
+    --number-color: light-dark(#0b7480, #74cdd8);
+    --attribute-color: light-dark(#0b7480, #74cdd8);
+    --js-bg-color: light-dark(#f3f5fd, #1b2233);
+    --css-bg-color: light-dark(#fdfbee, #2a281a);
+    --php-bg-color: light-dark(#fdf4f3, #2c1f20);
+    --php-sql-bg-color: light-dark(#fbeae5, #35251f);
+}
+
+/* ---------- Desktop layout ---------- */
+
+@media not all and (max-width: 800px) {
+    #menu {
+        position: fixed;
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        width: var(--menu);
+        margin: 0;
+        border-inline-end: 1px solid var(--line-strong);
+        overflow: hidden auto;
+    }
+
+    #menu > * {
+        flex: none;
+    }
+
+    #tables {
+        flex: 1 1 0;
+        min-height: 160px;
+        overflow: hidden auto !important;
+    }
+
+    /* The language goes to the bottom of the panel */
+    #menu > form:has(> #lang) {
+        order: 1;
+        margin-top: auto;
+        border-top: 1px solid var(--line-strong);
+    }
+
+    #lang {
+        position: static;
+        padding: 8px 16px;
+    }
+
+    #content {
+        margin: 48px 0 0;
+        margin-inline-start: var(--menu);
+        padding: 8px 24px 24px;
+    }
+
+    #breadcrumb {
+        left: calc(var(--menu) + 24px);
+        margin: 0;
+    }
+
+    .rtl #breadcrumb {
+        left: auto;
+        right: calc(var(--menu) + 24px);
+    }
+
+    /* Login: a centered card without the side panel */
+    body:has([name="auth[driver]"]) #content {
+        box-sizing: border-box;
+        width: 400px;
+        margin: 12vh auto 40px;
+        padding: 28px 32px 32px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg);
+        box-shadow: 0 12px 40px -12px var(--shadow);
+    }
+
+    body:has([name="auth[driver]"]) {
+        background: var(--panel);
+    }
+
+    body:has([name="auth[driver]"]) #menu {
+        position: static;
+        width: 400px;
+        margin: 0 auto;
+        border: 0;
+        background: none;
+        overflow: visible;
+    }
+
+    body:has([name="auth[driver]"]) #menu h1 {
+        text-align: center;
+    }
+
+    body:has([name="auth[driver]"]) #menu > form:has(> #lang) {
+        border: 0;
+        text-align: center;
+    }
+
+    body:has([name="auth[driver]"]) #breadcrumb {
+        left: 24px;
+    }
+}
+
+body:has([name="auth[driver]"]) table.layout {
+    width: 100%;
+    margin: 0;
+}
+
+body:has([name="auth[driver]"]) table.layout td {
+    padding-inline-end: 0;
+}
+
+body:has([name="auth[driver]"]) table.layout td > :is(input, select) {
+    width: 100%;
+}
+
+body:has([name="auth[driver]"]) #content form > p {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0 0;
+}
+
+body:has([name="auth[driver]"]) :is(.error, .message) {
+    margin: 0 0 16px;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media all and (max-width: 800px) {
+    #menu {
+        border-color: var(--line);
+        border-radius: var(--radius);
+        box-shadow: 0 12px 32px var(--shadow);
+    }
+
+    #content {
+        margin-top: 48px;
+        padding-inline-end: 12px;
+    }
+
+    .js .logout {
+        background: none;
+        box-shadow: none;
+    }
+
+    .js #menuopen {
+        top: 12px;
+    }
+}
+
+@media print {
+    #content {
+        margin: 0;
+    }
+}
