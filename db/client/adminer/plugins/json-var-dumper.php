@@ -10,6 +10,7 @@
  * A value is treated as JSON when it is a string starting with "{" or "[" that decodes to an object or array,
  * regardless of the column type (json, jsonb, text, varchar...).
  * Objects render as key/value tables, lists of objects as grids (one column per key), other lists as index/value.
+ * String values inside the JSON that hold JSON themselves (double-encoded) are decoded and rendered as nested tables.
  */
 class AdminerJsonVarDumper extends Adminer\Plugin
 {
@@ -146,6 +147,12 @@ JS);
         }
         if (is_array($value)) {
             return $this->renderList($value, $depth);
+        }
+        // A string holding JSON (double-encoded value): render it as a nested table, marked as a string.
+        if ($depth < self::MAX_DEPTH && ($nested = $this->decode($value)) !== null) {
+            return "<details class='jvd' open><summary><span class='jvd-type'>"
+                . Adminer\h($this->lang('JSON string') . ' ' . $this->shortLabel($nested)) . '</span></summary>'
+                . $this->render($nested['value'], $depth + 1) . '</details>';
         }
 
         return $this->scalar($value);
