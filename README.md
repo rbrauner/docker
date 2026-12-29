@@ -75,7 +75,7 @@ cd network/traefik && docker compose restart
 Postgres/pgvector and MySQL/MariaDB/Percona servers mount `db/server/_shared/backup-postgres.sh` or `backup-mysql.sh` as `/bin/backup.sh`. Redis and Valkey projects do not have a backup script.
 
 ```bash
-docker exec -it postgres19 /bin/backup.sh
+docker exec -it postgres19 bash -c "/bin/backup.sh"
 ```
 
 The script writes gzipped dumps to `/backup` inside the container, which is bind-mounted from `${BACKUP_DIR:-$HOME/data/backups/docker/postgres19}` on the host, and deletes dumps older than `BACKUP_RETENTION_DAYS` (default 30). Scheduling is off by default: the Ofelia labels in the database Compose files are commented out. `other/backup` is a separate volume-backup stack with its own cron schedule; `bin/init` does not start it.
